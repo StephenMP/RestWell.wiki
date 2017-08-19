@@ -17,7 +17,7 @@ public class CoolClassThatUsesProxy
         var proxyRequest = // Logic to setup an IProxyRequest;
         var proxyResponse = await this.proxy.InvokeAsync(proxyRequest);
 
-        if(proxyResponse.IsSuccessStatusCode)
+        if(proxyResponse.IsSuccessfulStatusCode)
         {
             // Assuming the TResponseDto is a string
             return proxyResponse.ResponseDto;
@@ -31,7 +31,7 @@ public class CoolClassThatTestsThatOtherClass
     public async Task Test()
     {
         var mockedProxyResponse = new ProxyResponse<Missing>();
-        mockedProxyResponse.IsSuccessStatusCode = true;
+        mockedProxyResponse.IsSuccessfulStatusCode = true;
         mockedProxyResponse.ResponseDto = "Hello World"
 
         var mockedProxy = new Mock<IProxy>();
