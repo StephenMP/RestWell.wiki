@@ -30,7 +30,7 @@ var proxyRequest = ProxyRequestBuilder<MyRequestDto, MyResponseDto>
 ```
 
 # Implementing IProxyRequest<TRequestDto, TResponseDto> yourself
-This is the most configurable option as you can implement the interface in any way you'd like. What do you mean most configurable? Well, I'm glad you asked! One cool idea with implementing your own requests is that you could implement the basic aspects of the request that may always the same (e.g. the base uri and headers) and leave the dynamic parts (e.g. the path arguemtns, query parameters) to the class. Shall we look at an example?
+This is the most configurable option as you can implement the interface in any way you'd like. What do you mean most configurable? Well, I'm glad you asked! One cool idea with implementing your own requests is that you could implement the basic aspects of the request that may always be the same (e.g. the base uri and headers) and leave the dynamic parts (e.g. the path arguemtns, query parameters) to the class. Shall we look at an example?
 
 ```csharp
 public class MyRequestDto
