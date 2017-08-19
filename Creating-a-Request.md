@@ -86,7 +86,7 @@ public class MyProxyGetRequest : IProxyRequest<Missing, Missing>
     public Missing RequestDto { get; set; }
     public Uri RequestUri { get; set; }
 
-    public MyProxyGetRequest(string arg1, string arg2, string queryParam1Value, MyRequestDto requestDto)
+    public MyProxyGetRequest(string arg1, string arg2, string queryParam1Value)
     {
         // You can insert any logic you would like to build up the request!
         this.RequestUri = new Uri($"https://www.this.is/a/base/url/api/TheApiControllerName/{arg1}/{arg2}?queryParam={queryParam1Value}");
@@ -103,8 +103,7 @@ public class ProxyDemo
     public async Task DemoMethod()
     {
         var proxy = new Proxy();
-        var requestDto = new MyRequestDto();
-        var request = new MyProxyGetRequest("arg1", "arg2", "queryParam1Value", requestDto);
+        var request = new MyProxyGetRequest("arg1", "arg2", "queryParam1Value");
 
         var proxyResponse = await proxy.InvokeAsync(request);
     }
