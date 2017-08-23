@@ -8,14 +8,13 @@ This is by far the easiest way to create requests. The ProxyRequestBuilder is a 
 
 ```csharp
 var proxyRequest = ProxyRequestBuilder<MyRequestDto, MyResponseDto>
-                    .CreateBuilder("https://www.this.is/a/base/url/api")
+                    .CreateBuilder("https://www.this.is/a/base/url/api", HttpRequestMethod.Get)
                     .AppendToRoute($"TheApiControllerName")
                     .Authorization("Basic", "Username:Password")
                     .Accept("application/json")
                     .AddHeader("x-customHeader", "some custom header value")
                     .AddPathArguments("arg1", "arg2")
                     .AddQueryParameter("queryParam1", "value")
-                    .AsGetRequest()
                     .Build();
 
 /*
@@ -30,7 +29,7 @@ var proxyRequest = ProxyRequestBuilder<MyRequestDto, MyResponseDto>
 ```
 
 # Implementing IProxyRequest<TRequestDto, TResponseDto> yourself
-This is the most configurable option as you can implement the interface in any way you'd like. What do you mean most configurable? Well, I'm glad you asked! One cool idea with implementing your own requests is that you could implement the basic aspects of the request that may always be the same (e.g. the base uri and headers) and leave the dynamic parts (e.g. the path arguemtns, query parameters) to the class. Shall we look at an example?
+This is the most configurable option as you can implement the interface in any way you'd like. What do you mean most configurable? Well, I'm glad you asked! One cool idea with implementing your own requests is that you could implement the basic aspects of the request that may always be the same (e.g. the base uri and headers) and leave the dynamic parts (e.g. the path arguemtns, query parameters) to the class. Heck, you could even go full overboard and inject the requests using your Dependency Injection framework! Shall we look at an example?
 
 ```csharp
 public class MyRequestDto
