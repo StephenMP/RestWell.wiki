@@ -7,7 +7,75 @@ There are two ways in which you can create a request.
 This is by far the easiest way to create requests. The ProxyRequestBuilder is a fluent driven builder class that allows you to structure your requests via it's fluent API.
 
 ```csharp
+// If you have a request and response body
 var proxyRequest = ProxyRequestBuilder<MyRequestDto, MyResponseDto>
+                    .CreateBuilder("https://www.this.is/a/base/url/api", HttpRequestMethod.Get)
+                    .AppendToRoute($"TheApiControllerName")
+                    .Authorization("Basic", "Username:Password")
+                    .Accept("application/json")
+                    .AddHeader("x-customHeader", "some custom header value")
+                    .AddPathArguments("arg1", "arg2")
+                    .AddQueryParameter("queryParam1", "value")
+                    .SetRequestDto(new MyRequestDto())
+                    .Build();
+
+/*
+    The request will look like:
+        URI: https://www.this.is/a/base/url/api/TheApiControllerName/arg1/arg2?queryParam1=value
+        Body: // JSON object representing the MyRequestDto object
+        Headers:
+            Authorization: Basic Username:Password
+            Accept: application/json
+            x-customHeader: some custom header value
+            Method: GET
+*/
+
+// If you only have a response body
+var proxyRequest = ProxyRequestBuilder<MyResponseDto>
+                    .CreateBuilder("https://www.this.is/a/base/url/api", HttpRequestMethod.Get)
+                    .AppendToRoute($"TheApiControllerName")
+                    .Authorization("Basic", "Username:Password")
+                    .Accept("application/json")
+                    .AddHeader("x-customHeader", "some custom header value")
+                    .AddPathArguments("arg1", "arg2")
+                    .AddQueryParameter("queryParam1", "value")
+                    .Build();
+
+/*
+    The request will look like:
+        URI: https://www.this.is/a/base/url/api/TheApiControllerName/arg1/arg2?queryParam1=value
+        Headers:
+            Authorization: Basic Username:Password
+            Accept: application/json
+            x-customHeader: some custom header value
+            Method: GET
+*/
+
+// If you only have a request body
+var proxyRequest = ProxyRequestBuilder<MyRequestDto, Missing>
+                    .CreateBuilder("https://www.this.is/a/base/url/api", HttpRequestMethod.Get)
+                    .AppendToRoute($"TheApiControllerName")
+                    .Authorization("Basic", "Username:Password")
+                    .Accept("application/json")
+                    .AddHeader("x-customHeader", "some custom header value")
+                    .AddPathArguments("arg1", "arg2")
+                    .AddQueryParameter("queryParam1", "value")
+                    .SetRequestDto(new MyRequestDto())
+                    .Build();
+
+/*
+    The request will look like:
+        URI: https://www.this.is/a/base/url/api/TheApiControllerName/arg1/arg2?queryParam1=value
+        Body: // JSON object representing the MyRequestDto object
+        Headers:
+            Authorization: Basic Username:Password
+            Accept: application/json
+            x-customHeader: some custom header value
+            Method: GET
+*/
+
+// If you have no request or response body
+var proxyRequest = ProxyRequestBuilder
                     .CreateBuilder("https://www.this.is/a/base/url/api", HttpRequestMethod.Get)
                     .AppendToRoute($"TheApiControllerName")
                     .Authorization("Basic", "Username:Password")
