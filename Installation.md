@@ -1,6 +1,7 @@
-RestWell is available as a NuGet package which you can include in your project. To include RestWell into your project, simply install the NuGet package:
-
 # Install
+RestWell is distributed as a NuGet Package hosted in the [Nuget Gallery here](https://www.nuget.org/packages/RestWell).
+
+Add RestWell to your project:
 **Nuget Package Manager:**
 ```
 PM> Install-Package RestWell
