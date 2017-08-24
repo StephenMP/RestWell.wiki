@@ -19,7 +19,7 @@ public class ProxyConfigurationDemo
     {
         var proxyConfiguration = ProxyConfigurationBuilder
                                     .CreateBuilder()
-                                    .AddDelegatingHandler(new MyDelegatingHandler())
+                                    .AddDelegatingHandlers(new MyDelegatingHandler())
                                     .UseDefaultAuthorizationHeader(new AuthenticationHeaderValue("Basic", "Username:Password"))
                                     .UseDefaultAcceptHeader(new MediaTypeWithQualityHeaderValue("application/json"))
                                     .Build();
