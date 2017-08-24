@@ -45,6 +45,8 @@ public class Startup
 
         var proxyConfiguration = new ProxyConfiguration();
         var proxy = new Proxy(proxyConfiguration);
+
+        // It's recommended to add the Proxy as a singleton
         services.AddSingleton<IProxy>(proxy);
     }
 
@@ -120,15 +122,16 @@ public class MyController : Controller
 
     public async Task<IActionResult> SomeControllerMethod()
     {
-        var proxy = new Proxy(this.proxyConfiguration)
-        
-        var proxyRequest = // Create the request
+        using(var proxy = new Proxy(this.proxyConfiguration))
+        {    
+            var proxyRequest = // Create the request
 
-        var proxyResponse = await proxy.InvokeAsync(proxyRequest);
+            var proxyResponse = await proxy.InvokeAsync(proxyRequest);
 
-        if(proxyResponse.IsSuccessfulStatusCode)
-        {
-            // Do something with the proxyResponse.ResponseDto
+            if(proxyResponse.IsSuccessfulStatusCode)
+            {
+                // Do something with the proxyResponse.ResponseDto
+            }
         }
     }
 }
