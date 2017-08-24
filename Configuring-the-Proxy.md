@@ -7,7 +7,7 @@ public class MyDelegatingHandler() : DelegatingHandler
 {
         protected async override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
-            request.Headers.Add("x-customHeader", "Custome header value");
+            request.Headers.Add("x-customHeader", "Custom header value");
 
             return await base.SendAsync(request, cancellationToken);
         }
